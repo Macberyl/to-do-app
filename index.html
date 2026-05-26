@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do App</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  </head>
+<body>
+<div id="root">
+
+  <!-- ── AUTH SCREEN ── -->
+  <!--div class="screen active" id="screen-auth">
+    <div class="auth-card">
+      <div class="auth-logo">to-do<span>.</span>list</div>
+      <div class="auth-subtitle">Your smart to-do companion</div>
+      <div class="auth-tabs">
+        <!--button class="auth-tab" id="tab-register" onclick="switchTab('register')">Create Account</button>
+      </div>
+
+      <div class="auth-error" id="auth-error"></div>
+      <div class="field-group">
+        <label class="field-label">Email Address</label>
+        <input class="field-input" id="auth-email" type="email" placeholder="Email" />
+      </div>
+      <div class="field-group">
+        <label class="field-label">Password</label>
+        <input class="field-input" id="auth-pass" type="password" placeholder="Password" />
+      </div>
+      <button class="btn-primary" id="auth-submit-btn" onclick="handleAuth()">Sign In →</button><br><br><br>
+      <div class="auth-subtitle1">Don't have an account?</div>
+      <button class="auth-tab" id="tab-register" onclick="switchTab('register')">Create Account</button>
+      <div class="field-group" id="name-group" style="display:none">
+        <label class="field-label">Full Name</label>
+        <input class="field-input" id="reg-name" type="text" placeholder="Name" />
+      </div>
+      
+    </div>
+  </div-->
+  <div class="screen active" id="screen-auth">
+
+  <!-- Login Card -->
+  <div class="auth-card" id="login-card">
+    <div class="auth-logo">to-do<span>.</span>app</div>
+    <div class="auth-subtitle">Welcome to your smart to-do companion</div>
+    <div class="auth-error" id="auth-error"></div>
+    <div class="field-group">
+      <label class="field-label">Email Address</label>
+      <input class="field-input" id="auth-email" type="email" placeholder="Email" />
+    </div>
+    <div class="field-group">
+      <label class="field-label">Password</label>
+      <input class="field-input" id="auth-pass" type="password" placeholder="Password" />
+    </div>
+    <button class="btn-primary" onclick="handleAuth()">Sign In →</button>
+    <p style="text-align:center; margin-top:18px; font-size:13px; color:var(--muted)">
+      Don't have an account? 
+      <span onclick="switchTab('register')" style="color:var(--accent); cursor:pointer; font-weight:600">Create account</span>
+    </p>
+  </div>
+
+  <!-- Register Card -->
+  <div class="auth-card" id="register-card" style="display:none">
+    <div class="auth-logo">to-do<span>.</span>app</div>
+    <div class="auth-subtitle">Create your account</div>
+    <div class="auth-error" id="auth-error-reg"></div>
+    <div class="field-group">
+      <label class="field-label">Full Name</label>
+      <input class="field-input" id="reg-name" type="text" placeholder="Name" />
+    </div>
+    <div class="field-group">
+      <label class="field-label">Email Address</label>
+      <input class="field-input" id="reg-email" type="email" placeholder="Email" />
+    </div>
+    <div class="field-group">
+      <label class="field-label">Password</label>
+      <input class="field-input" id="reg-pass" type="password" placeholder="Password" />
+    </div>
+    <button class="btn-primary" onclick="handleAuth()">Create Account →</button>
+    <p style="text-align:center; margin-top:18px; font-size:13px; color:var(--muted)">
+      Already have an account? 
+      <span onclick="switchTab('login')" style="color:var(--accent); cursor:pointer; font-weight:600">Sign in</span>
+    </p>
+  </div>
+
+</div>
+
+  <!--MAIN SCREEN-->
+  <div class="screen" id="screen-main">
+    <div class="main-wrap">
+
+      <!-- Top bar -->
+      <div class="top-bar">
+        <div class="app-title">to-do<span>.</span>list</div>
+        <div class="user-pill">
+          <div class="user-avatar" id="user-avatar">U</div>
+          <span id="user-name-display">User</span>
+          <button id="logout-btn" onclick="handleLogout()">Sign out</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-num yellow" id="stat-total">0</div><div class="stat-label">Total Tasks</div></div>
+        <div class="stat-card"><div class="stat-num" id="stat-active">0</div><div class="stat-label">In Progress</div></div>
+        <div class="stat-card"><div class="stat-num green" id="stat-done">0</div><div class="stat-label">Completed</div></div>
+      </div>
+
+      <!-- Add panel -->
+      <div class="add-panel">
+        <div class="add-panel-title">+ New Task</div>
+        <div class="input-row">
+          <input class="field-input" id="task-input" type="text" placeholder="What needs to be done?" />
+          <select class="field-input" id="task-priority">
+            <option value="high">🔴 High</option>
+            <option value="med" selected>🟡 Medium</option>
+            <option value="low">🟢 Low</option>
+          </select>
+        </div>
+        <div class="options-row">
+          <div class="option-block">
+            <label class="field-label">Reminder Date &amp; Time</label>
+            <input class="field-input" id="task-time" type="datetime-local" />
+          </div>
+          <button class="add-btn" onclick="addTask()">Add Task</button>
+        </div>
+        <div class="toggle-row">
+          <div class="toggle-chip" id="chip-alarm" onclick="toggleChip('alarm')">
+            <span class="dot"></span> 🔔 Ring Alarm
+          </div>
+          <div class="toggle-chip" id="chip-email" onclick="toggleChip('email')">
+            <span class="dot"></span> 📧 Email Notification
+          </div>
+        </div>
+        <div class="email-notify-field" id="email-notify-field">
+          <label class="field-label" style="margin-top:2px">Notification Email</label>
+          <input class="field-input" id="task-email" type="email" placeholder="notify@example.com" />
+        </div>
+      </div>
+
+      <!-- Filter -->
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+        <button class="filter-btn" onclick="setFilter('active', this)">In Progress</button>
+        <button class="filter-btn" onclick="setFilter('done', this)">Completed</button>
+      </div>
+
+      <!-- Task list -->
+      <div id="task-list"></div>
+
+    </div>
+  </div>
+</div>
+<!-- Edit Modal -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <div class="modal-title">Edit Task</div>
+    <input type="hidden" id="edit-id" />
+    <div class="field-group">
+      <label class="field-label">Task Name</label>
+      <input class="field-input" id="edit-name" type="text" />
+    </div>
+    <div class="field-group">
+      <label class="field-label">Reminder Date &amp; Time</label>
+      <input class="field-input" id="edit-time" type="datetime-local" />
+    </div>
+    <div class="field-group">
+      <label class="field-label">Priority</label>
+      <select class="field-input" id="edit-priority">
+        <option value="high">🔴 High</option>
+        <option value="med">🟡 Medium</option>
+        <option value="low">🟢 Low</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label class="field-label">Email Notification</label>
+      <input class="field-input" id="edit-email" type="email" placeholder="notify@example.com" />
+    </div>
+    <div class="toggle-row">
+      <div class="toggle-chip" id="edit-chip-alarm" onclick="toggleEditAlarm()">
+        <span class="dot"></span> 🔔 Ring Alarm
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-ghost" onclick="closeEditModal()">Cancel</button>
+      <button class="btn-save" onclick="saveEdit()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Alarm Modal -->
+<div class="modal-overlay" id="alarm-modal">
+  <div class="modal alarm-modal">
+    <div class="alarm-ring">🔔</div>
+    <div class="alarm-modal-title">Time's Up!</div>
+    <div class="alarm-modal-sub" id="alarm-task-name">Reminder</div>
+    <button class="dismiss-btn" onclick="dismissAlarm()">Dismiss Alarm</button>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div id="toast-wrap"></div>
+<script src="script.js"></script>
+</body>
+</html>
